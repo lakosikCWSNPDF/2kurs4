@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <title>Frontend Mentor | E-commerce product page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <header class="main-header">
+      <div class="header-left">
+        <button class="menu-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <img src="./images/icon-menu.svg" alt="">
+        </button>
+        <a href="#" class="logo">
+          <img src="./images/logo.svg" alt="sneakers">
+        </a>
+        <nav class="nav-links" id="navLinks">
+          <button class="menu-close-btn" id="mobileCloseBtn" aria-label="Zamknij menu">
+            <img src="./images/icon-close.svg" alt="">
+          </button>
+          <ul>
+            <li><a href="#">Collections</a></li>
+            <li><a href="#">Men</a></li>
+            <li><a href="#">Women</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="menu-overlay" id="menuOverlay"></div>
+      </div>
+
+      <div class="header-right">
+        <button class="cart-toggle-btn" id="cartToggle" aria-label="Koszyk">
+          <img src="./images/icon-cart.svg" alt="">
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button class="avatar-btn" aria-label="Profil użytkownika">
+          <img src="./images/image-avatar.png" alt="Avatar" class="avatar-img">
+        </button>
+      </div>
+
+      <div class="cart-dropdown" id="cartDropdown">
+        <div class="cart-title">Cart</div>
+        <div class="cart-content" id="cartContent">
+          <p class="empty-message">Your cart is empty.</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="product-grid">
+      
+      <section class="product-gallery">
+        <div class="main-image-wrapper">
+          <button class="nav-arrow prev" id="mobilePrev" aria-label="Poprzednie zdjęcie">
+            <img src="./images/icon-previous.svg" alt="">
+          </button>
+          <img src="./images/image-product-1.jpg" alt="Fall Limited Edition Sneakers" class="active-main-img" id="mainProductImg">
+          <button class="nav-arrow next" id="mobileNext" aria-label="Następne zdjęcie">
+            <img src="./images/icon-next.svg" alt="">
+          </button>
+        </div>
+        
+        <div class="thumbnail-list">
+          <div class="thumb-container active" data-index="1">
+            <img src="./images/image-product-1-thumbnail.jpg" alt="Sneakers rzut 1">
+          </div>
+          <div class="thumb-container" data-index="2">
+            <img src="./images/image-product-2-thumbnail.jpg" alt="Sneakers rzut 2">
+          </div>
+          <div class="thumb-container" data-index="3">
+            <img src="./images/image-product-3-thumbnail.jpg" alt="Sneakers rzut 3">
+          </div>
+          <div class="thumb-container" data-index="4">
+            <img src="./images/image-product-4-thumbnail.jpg" alt="Sneakers rzut 4">
+          </div>
+        </div>
+      </section>
+
+      <section class="product-details">
+        <span class="sub-brand">Sneaker Company</span>
+        <h1 class="main-title">Fall Limited Edition Sneakers</h1>
+        <p class="description">
+          These low-profile sneakers are your perfect casual wear companion. Featuring a durable rubber outer sole, they’ll withstand everything the weather can offer.
+        </p>
+
+        <div class="pricing-container">
+          <div class="price-current-row">
+            <span class="final-price">$125.00</span>
+            <span class="discount-badge">50%</span>
+          </div>
+          <span class="original-price">$250.00</span>
+        </div>
+
+        <div class="cta-actions">
+          <div class="quantity-picker">
+            <button class="qty-btn" id="qtyMinus" aria-label="Zmniejsz ilość">
+              <img src="./images/icon-minus.svg" alt="">
+            </button>
+            <span class="qty-number" id="qtyDisplay">0</span>
+            <button class="qty-btn" id="qtyPlus" aria-label="Zwiększ ilość">
+              <img src="./images/icon-plus.svg" alt="">
+            </button>
+          </div>
+
+          <button class="add-to-cart-btn" id="addToCartBtn">
+            <svg width="22" height="20" xmlns="http://www.w3.org/2000/svg"><path d="M20.925 3.641H3.863L3.61.816A.896.896 0 0 0 2.717 0H.897a.896.896 0 1 0 0 1.792h1l1.031 11.483c.07.778.73 1.37 1.514 1.37h13a.896.896 0 0 0 0-1.792H5.511l-.112-1.254h12.746a.897.897 0 0 0 .865-.67l2.01-7.448a.897.897 0 0 0-.097-.658.897.897 0 0 0-.511-.341zm-4.147 13.54a1.639 1.639 0 1 0 0 3.278 1.639 1.639 0 0 0 0-3.278zm-9.222 0a1.639 1.639 0 1 0 0 3.278 1.639 1.639 0 0 0 0-3.278z" fill="currentColor" fill-rule="nonzero"/></svg>
+            Add to cart
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="lightbox-modal" id="lightboxModal">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Zamknij galerię">
+        <svg width="14" height="15" xmlns="http://www.w3.org/2000/svg"><path d="m11.596.782 2.122 2.122L9.12 7.499l4.597 4.597-2.122 2.122L7 9.62l-4.595 4.597-2.122-2.122L4.878 7.5.282 2.904 2.404.782 7 5.38 11.596.782z" fill="currentColor" fill-rule="evenodd"/></svg>
+      </button>
+      
+      <div class="lightbox-main-wrapper">
+        <button class="lightbox-arrow prev" id="lightboxPrev" aria-label="Poprzednie">
+          <img src="./images/icon-previous.svg" alt="">
+        </button>
+        <img src="./images/image-product-1.jpg" alt="" id="lightboxMainImg">
+        <button class="lightbox-arrow next" id="lightboxNext" aria-label="Następne">
+          <img src="./images/icon-next.svg" alt="">
+        </button>
+      </div>
+
+      <div class="thumbnail-list lightbox-thumbs">
+        <div class="thumb-container active" data-lightbox-index="1">
+          <img src="./images/image-product-1-thumbnail.jpg" alt="">
+        </div>
+        <div class="thumb-container" data-lightbox-index="2">
+          <img src="./images/image-product-2-thumbnail.jpg" alt="">
+        </div>
+        <div class="thumb-container" data-lightbox-index="3">
+          <img src="./images/image-product-3-thumbnail.jpg" alt="">
+        </div>
+        <div class="thumb-container" data-lightbox-index="4">
+          <img src="./images/image-product-4-thumbnail.jpg" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
